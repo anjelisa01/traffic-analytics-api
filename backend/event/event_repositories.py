@@ -23,6 +23,14 @@ class EventRepository:
         stmt = select(Event).where(Event.id == event_id)
         return self.db.scalar(stmt)
     
+    from pagination import pagination
+    def get_all(self,page:pagination):
+        stmt=(select(Event)
+                .order_by(Event.id)
+                .offset(page['skip'])
+                .limit(page['limit']))
+        return self.db.scalars(stmt).all()
+    
     def update(self, e: Event, update_data: dict):
         update_data = update_data.model_dump(exclude_unset=True)
         for field, value in update_data.items():

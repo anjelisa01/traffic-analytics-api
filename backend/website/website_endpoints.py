@@ -13,9 +13,15 @@ def add_website(payload:WebsiteBase,service:WebsiteService=Depends(get_website_s
 def get_website(website_id:int,service:WebsiteService=Depends(get_website_service)):
     return service.read_one(website_id)
 
+from pagination import pagination
 @router.get("/")
-def get_websites():
-    return "hell"
+def get_websites(
+    page: dict = Depends(pagination),
+    service:WebsiteService=Depends(get_website_service)):
+    return service.read_many(page)
+
+
+
 
 @router.delete("/{website_id}")
 def remove_website(website_id:int,service:WebsiteService=Depends(get_website_service)):

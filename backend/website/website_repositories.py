@@ -12,6 +12,34 @@ class WebsiteRepository:
         self.db.refresh(ws)
         return ws
     
+    from pagination import pagination
+    def get_all(self,page:pagination):
+        stmt=(select(Website)
+                .order_by(Website.id)
+                .offset(page['skip'])
+                .limit(page['limit']))
+        return self.db.scalars(stmt).all()
+      
+
+
+# from pagination import pagination
+# @router.get("/{website_id}")
+# def get_all_data(
+#     website_id:int,
+#     page: dict = Depends(pagination),
+#     db: Session = Depends(get_db)):
+#     stmt=(
+#         select(Event)
+#         .where(Event.website_id==website_id)
+#         .order_by(Event.id)
+#         .offset(page['skip'])
+#         .limit(page['limit'])
+#     )
+    
+#     results= db.scalars(stmt).all()
+#     return results
+
+      
     def get_by_id(self, website_id: int):
         stmt = select(Website).where(Website.id == website_id)
         return self.db.scalar(stmt)

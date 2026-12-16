@@ -18,6 +18,13 @@ def add_events(website_id:int,payload:list[EventBase],service:EventService=Depen
 def get_event(event_id:int,service:EventService=Depends(get_event_service)):
     return service.read_one(event_id)
 
+from pagination import pagination
+@router.get("/")
+def get_events(
+    page: dict = Depends(pagination),
+    service:EventService=Depends(get_event_service)):
+    return service.read_many(page)
+
 @router.delete("/{event_id}")
 def remove_event(event_id:int,service:EventService=Depends(get_event_service)):
     return service.delete(event_id)

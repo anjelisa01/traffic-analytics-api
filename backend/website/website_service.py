@@ -22,8 +22,8 @@ class WebsiteService:
         return website
     def read_one(self,website_id):
         return self.repository.get_by_id(website_id)
-    def read_many(self):
-        pass
+    # def read_many(self):
+    #     pass
     def update(self,website_id,payload:WebsiteUpdate):
         ws = self.repository.get_by_id(website_id)
         try:
@@ -33,6 +33,9 @@ class WebsiteService:
             raise
 
         return ws
+    
+    def read_many(self,page):
+            return self.repository.get_all(page)
     
     def delete(self,website_id: int):
         ws = self.repository.get_by_id(website_id)

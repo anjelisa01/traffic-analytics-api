@@ -44,8 +44,8 @@ class EventService:
     def read_one(self,event_id:int):
         return self.repository.get_by_id(event_id)
    
-    # def read_many(self):
-    #     pass
+    def read_many(self,page):
+        return self.repository.get_all(page)
 
     def update(self,event_id,payload:EventUpdate):
         e = self.repository.get_by_id(event_id)
